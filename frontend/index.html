@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clima con Patrón Adapter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌤️ Clima con Patrón Adapter</h1>
+      <p class="subtitle">Comparación en tiempo real de dos APIs de clima</p>
+    </header>
+
+    <section class="search-section">
+      <div class="search-box">
+        <input type="text" id="citySearch" placeholder="Buscar ciudad (ej: Madrid, Tokyo, New York)..." />
+        <button id="searchBtn">🔍 Buscar</button>
+      </div>
+      <div id="citySuggestions" class="suggestions hidden"></div>
+    </section>
+
+    <section class="results-container">
+      <div class="panel openweather-panel">
+        <div class="panel-header">
+          <h2>OpenWeatherMap</h2>
+          <div class="source-badge">🌐 API</div>
+        </div>
+        <div class="panel-content">
+          <div class="loading" id="openweatherLoading">Cargando...</div>
+          <div class="weather-card" id="openweatherResult">
+            <h3 id="owCity">--</h3>
+            <div class="temp" id="owTemp">--°C</div>
+            <div class="info">Fuente: <span id="owSource">--</span></div>
+          </div>
+          <div class="error" id="owError">--</div>
+        </div>
+      </div>
+
+      <div class="panel weatherapi-panel">
+        <div class="panel-header">
+          <h2>WeatherAPI.com</h2>
+          <div class="source-badge">☁️ API</div>
+        </div>
+        <div class="panel-content">
+          <div class="loading" id="weatherapiLoading">Cargando...</div>
+          <div class="weather-card" id="weatherapiResult">
+            <h3 id="waCity">--</h3>
+            <div class="temp" id="waTemp">--°C</div>
+            <div class="info">Fuente: <span id="waSource">--</span></div>
+          </div>
+          <div class="error" id="waError">--</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
